@@ -36,6 +36,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   generation_in_progress: "A generation is already running. Please wait for it to finish.",
   voice_not_found: "This voice could not be found. It may have been deleted.",
   generation_not_found: "This audio file could not be found. It may have been deleted.",
+  unsupported_format: "MP3 export is not available on this Mac. Choose WAV or AAC in Settings.",
   invalid_audio: "This audio file couldn't be read. Please try a different file (WAV, MP3, or M4A).",
   audio_too_short: "This clip is too short. Please use a recording that's at least 6 seconds long.",
   text_too_long: "Your text is over the 50,000 character limit. Try splitting it into smaller sections.",
@@ -1723,7 +1724,7 @@ export default function App() {
 
             <section className="settings-footer">
               <strong>Foundry Vox</strong>
-              <span className="muted">Llama + TADA · All processing on-device</span>
+              <span className="muted">Built with Llama · TADA by Hume AI · All processing on-device</span>
             </section>
           </aside>
         </div>

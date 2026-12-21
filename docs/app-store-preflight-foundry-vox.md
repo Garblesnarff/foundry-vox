@@ -58,7 +58,9 @@ Required action:
 - Keep the entitlement rationale documented for review notes.
 - Add a privacy policy that explains local processing and any network behavior precisely.
 
-### 2. Replace placeholder preset/reference audio with rights-cleared assets
+### 2. Replace placeholder preset/reference audio with rights-cleared assets (done 2026-03-16)
+
+Status: all 14 presets are `approved` in `docs/preset-asset-rights.json`. Kept below for history.
 
 Confirmed repo risk:
 - [`README.md`](/Users/rob/Claude/vox/README.md) and [`docs/release.md`](/Users/rob/Claude/vox/docs/release.md) explicitly say the preset WAVs are development placeholders that must be replaced before App Store submission.
