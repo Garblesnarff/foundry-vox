@@ -69,3 +69,19 @@ def test_seeded_voices_and_generation(tmp_path: Path) -> None:
         )
         assert studio_generation.status_code == 200
         assert studio_generation.json()["generation"]["quality"] == "studio"
+
+
+def test_mp3_export_without_ffmpeg_gives_clear_error(tmp_path: Path, monkeypatch) -> None:
+    import pytest
+    from app import audio as audio_module
+    from app.errors import ApiError
+    from pydub import AudioSegment
+
+    monkeypatch.setattr(audio_module.shutil, "which", lambda name: None)
+    segment = AudioSegment.silent(duration=200, frame_rate=24_000)
+
+    with pytest.raises(ApiError) as excinfo:
+        audio_module.export_audio(segment, tmp_path / "out.mp3", "mp3", 16)
+
+    assert excinfo.value.error == "unsupported_format"
+    assert excinfo.value.status_code == 400

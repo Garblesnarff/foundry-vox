@@ -54,7 +54,7 @@ If the shell-to-backend transport changes in the future, re-audit `network.clien
 - `FOUNDRY_VOX_INCLUDE_ML=0 npm run build:sidecar` is available for shell-only verification builds; production App Store builds should leave ML inclusion enabled.
 - The current configuration targets Apple Silicon and macOS 13+.
 - The backend runtime is pinned to Python 3.11 or 3.12 because the current `pydub` stack is not ready for Python 3.13.
-- The bundled preset WAVs are development placeholder references generated locally; replace them with rights-reviewed production assets before App Store submission.
+- The bundled preset WAVs are approved production references (see `docs/preset-asset-rights.json`). Keep `backend/verify_preset_assets.py --strict` green before each release.
 - Verified on March 13, 2026 with:
   - `npx tauri build --bundles app`
   - `npx tauri build --bundles app --config src-tauri/tauri.appstore.conf.json`

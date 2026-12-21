@@ -41,6 +41,6 @@ The frontend no longer behaves like a generic localhost web client. Core app sta
 
 ## Notes
 
-- The checked-in preset WAV files are development placeholders generated locally. Replace them with rights-reviewed production references before App Store submission.
+- All 14 preset WAV files are approved production references (see `docs/preset-asset-rights.json`, all `approved` as of 2026-03-16). Run `backend/verify_preset_assets.py --strict` before each release.
 - The backend runtime is currently pinned to Python 3.11 or 3.12 because the current `pydub` stack is not ready for Python 3.13.
 - Actual App Store submission still requires your Apple signing identity, provisioning profile, and notarization credentials.

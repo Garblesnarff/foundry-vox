@@ -120,6 +120,16 @@ def export_audio(audio: AudioSegment, output_path: Path, format_name: AudioForma
         audio.export(output_path, format=export_format, bitrate="192k")
         return
 
+    if format_name == "mp3":
+        # macOS Core Audio (afconvert) can decode MP3 but has no MP3 encoder, so
+        # without ffmpeg (the normal case in the sandboxed App Store build) MP3
+        # export cannot work. Fail with a clear, user-actionable message.
+        raise ApiError(
+            "unsupported_format",
+            "MP3 export is not available on this Mac. Choose WAV or AAC in Settings.",
+            400,
+        )
+
     if shutil.which("afconvert") is None:
         raise ApiError(
             "model_error",
@@ -131,18 +141,11 @@ def export_audio(audio: AudioSegment, output_path: Path, format_name: AudioForma
         temp_wav_path = Path(temp_wav.name)
     try:
         audio.export(temp_wav_path, format="wav")
-        if format_name == "mp3":
-            subprocess.run(
-                ["afconvert", "-f", "MPG3", "-d", ".mp3", str(temp_wav_path), str(output_path)],
-                check=True,
-                capture_output=True,
-            )
-        else:
-            subprocess.run(
-                ["afconvert", "-f", "adts", "-d", "aac ", str(temp_wav_path), str(output_path)],
-                check=True,
-                capture_output=True,
-            )
+        subprocess.run(
+            ["afconvert", "-f", "adts", "-d", "aac ", str(temp_wav_path), str(output_path)],
+            check=True,
+            capture_output=True,
+        )
     except subprocess.CalledProcessError as exc:
         raise ApiError("model_error", "Failed to convert generated audio.", 500) from exc
     finally:
