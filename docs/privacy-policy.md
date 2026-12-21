@@ -1,6 +1,6 @@
 # Foundry Vox Privacy Policy
 
-Last updated: March 22, 2026
+Last updated: December 21, 2026
 
 Foundry Vox is a local macOS text-to-speech and voice-cloning app for Apple
 Silicon.
@@ -9,6 +9,12 @@ Silicon.
 
 Foundry Vox generates speech and creates voice clones on your Mac using bundled
 local model infrastructure.
+
+## Data we collect
+
+None. Foundry Vox has no account, no analytics, no ads and no tracking. The app
+does not send your text, your audio or your voice clones to Hanson Foundry or to
+any other company.
 
 ## What data stays local
 
@@ -41,6 +47,11 @@ voice cloning.
 When you import or upload audio for cloning, that audio is used to perform the
 local clone workflow on your Mac. You are responsible for having the right to
 use any audio or voice material you provide.
+
+## Links you open
+
+The Privacy Policy and Support buttons in the app open this website in your web
+browser. The app itself does not connect to the internet.
 
 ## Exports
 

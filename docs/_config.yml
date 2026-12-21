@@ -1,0 +1,14 @@
+# GitHub Pages site for Foundry Vox (serve from branch main, folder /docs).
+# Only the public privacy and support pages are published. Internal release
+# docs stay in the repo but are not built into the site.
+title: Foundry Vox
+exclude:
+  - app-store-*.md
+  - engine-lockdown.md
+  - preset-asset-rights.*
+  - privacy-metadata-consistency.md
+  - public-links.md
+  - release.md
+  - same-mac-clean-validation.md
+  - user-guidance.md
+  - licenses

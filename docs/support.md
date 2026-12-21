@@ -35,8 +35,5 @@ Foundry Vox's privacy policy is here:
 
 ## Contact
 
-Replace this placeholder contact with your production support address before App
-Store submission:
-
 - Support email: support@example.com
 

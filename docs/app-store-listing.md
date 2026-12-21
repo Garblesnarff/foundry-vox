@@ -82,8 +82,8 @@ Needs the Mac (anyone with the Mac):
 Only Rob:
 - [ ] Join the Apple Developer Program (yearly fee) and create the app record
 - [ ] Sign, notarize and upload (`docs/app-store-runbook.md`)
-- [ ] Turn on GitHub Pages for this repo (main branch, `/docs` folder) so the privacy and support URLs work. Today they do not load.
+- [ ] Turn on GitHub Pages for this repo (Settings > Pages > Deploy from a branch > `main`, folder `/docs`) after this PR merges. `docs/_config.yml` publishes only the home, privacy and support pages. Today the URLs do not load.
 - [ ] Replace `support@example.com` in `docs/support.md` with a real support address
 - [ ] Confirm the final price
 - [ ] License call: TADA 1B is built on Llama 3.2 1B, so treat the model weights (not only the tokenizer) as covered by the Llama 3.2 Community License. Accept the license on Hugging Face to get the files, keep the "Built with Llama" notice, and keep the license text in the bundle.
-- [ ] License call: confirm that ElevenLabs Creator-plan terms allow the 14 Voice Design clips to ship inside a paid app as reference audio
+- [ ] License call: ElevenLabs terms (updated 2026-10-09) say paid-plan output may be used commercially and you keep the rights, except for Beta services. Confirm Voice Design was not a Beta service when the clips were made (March 2026).
